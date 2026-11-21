@@ -8,5 +8,5 @@ public record LoginResponse(
         String token,
 
         @Schema(description = "Tempo de expiração em segundos", examples = "3800")
-        long expiresIn
+        long expiresAt
 ) {}

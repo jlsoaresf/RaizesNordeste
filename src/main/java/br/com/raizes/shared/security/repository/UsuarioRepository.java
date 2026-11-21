@@ -1,6 +1,6 @@
-package br.com.raizes.shared.security.Repository;
+package br.com.raizes.shared.security.repository;
 
-import br.com.raizes.shared.security.Entity.UsuarioEntity;
+import br.com.raizes.shared.security.entity.UsuarioEntity;
 import io.quarkus.hibernate.orm.panache.PanacheRepositoryBase;
 import jakarta.enterprise.context.ApplicationScoped;
 

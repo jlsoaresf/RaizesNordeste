@@ -1,4 +1,4 @@
-package br.com.raizes.shared.security.Entity;
+package br.com.raizes.shared.security.entity;
 
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
