@@ -28,7 +28,7 @@ public class AuthResource {
     @Path("/login")
     @Operation(
             summary = "Faz o login do usuário",
-            description = "Valida os dados fornecidos e retorna um token JWT para acesso dos endpoints protegidos."
+            description = "Valida os dados fornecidos e retorna um token JWT para acesso dos endpoints protegidos. (Acesso Publico)"
     )
     @APIResponses({
             @APIResponse(
@@ -86,6 +86,6 @@ public class AuthResource {
     })
     public Response login(@Valid LoginRequest request) {
 
-        return Response.ok(new LoginResponse("x",1)).build();
+        return Response.ok(new LoginResponse("x",1L)).build();
     }
 }
