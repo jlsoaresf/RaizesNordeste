@@ -5,13 +5,11 @@ import br.com.raizes.auth.dto.LoginResponse;
 import br.com.raizes.colaborador.dto.CadastroColaboradorRequest;
 import br.com.raizes.pedido.dto.NovoPedidoRequest;
 import br.com.raizes.pedido.dto.NovoPedidoResponse;
+import br.com.raizes.pedido.dto.PedidoResponse;
 import br.com.raizes.shared.error.ErrorResponse;
 import jakarta.annotation.security.RolesAllowed;
 import jakarta.validation.Valid;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.POST;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
 import jakarta.ws.rs.core.Response;
 import org.eclipse.microprofile.openapi.annotations.Operation;
@@ -94,7 +92,7 @@ public class PedidoResource {
                             mediaType = MediaType.APPLICATION_JSON,
                             schema = @Schema(implementation = ErrorResponse.class),
                             examples = @ExampleObject(
-                                    name = "Unauthorized",
+                                    name = "Not Found",
                                     value = """
                                         {
                                             "status": 404,
@@ -118,39 +116,18 @@ public class PedidoResource {
     }
 
     @GET
+    @Path("/{id}")
     @Operation(
-            summary = "Realiza novo pedido",
-            description = "Realiza novo pedido (Acesso Protegido JWT ROLES {CLIENTE, ATENDENTE})."
+            summary = "Visualiza pedido",
+            description = "Visualiza pedido (Acesso Protegido JWT ROLES {CLIENTE, ATENDENTE})."
     )
     @APIResponses({
             @APIResponse(
-                    responseCode = "201",
-                    description = "Pedido criado com sucesso.",
+                    responseCode = "200",
+                    description = "Pedido encontrado.",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON,
-                            schema = @Schema(implementation = NovoPedidoResponse.class)
-                    )
-            ),
-            @APIResponse(
-                    responseCode = "400",
-                    description = "Dados inválidos ou ausentes",
-                    content = @Content(
-                            mediaType = MediaType.APPLICATION_JSON,
-                            schema = @Schema(implementation = ErrorResponse.class),
-                            examples = @ExampleObject(
-                                    name = "Bad Request",
-                                    value = """
-                                        {
-                                            "status": 400,
-                                            "error": "Bad Request",
-                                            "message": "Mensagem erro",
-                                            "details": [],
-                                            "path": "v1/pedidos",
-                                            "timestamp": "2026-11-14T00:00:00Z",
-                                            "requestId": ""
-                                        }
-                                    """
-                            )
+                            schema = @Schema(implementation = PedidoResponse.class)
                     )
             ),
             @APIResponse(
@@ -177,12 +154,12 @@ public class PedidoResource {
             ),
             @APIResponse(
                     responseCode = "404",
-                    description = "Produto Inexistente",
+                    description = "Pedido não encontrado",
                     content = @Content(
                             mediaType = MediaType.APPLICATION_JSON,
                             schema = @Schema(implementation = ErrorResponse.class),
                             examples = @ExampleObject(
-                                    name = "Unauthorized",
+                                    name = "Not Found",
                                     value = """
                                         {
                                             "status": 404,
@@ -200,8 +177,8 @@ public class PedidoResource {
     })
     @RolesAllowed({"CLIENTE", "ATENDENTE"})
     @SecurityRequirement(name = "jwt", scopes = {"CLIENTE", "ATENDENTE"})
-    public Response cadastrar(@Valid NovoPedidoRequest request) {
+    public Response visualizar(@PathParam("id") Long id) {
 
-        return Response.status(Response.Status.CREATED).build();
+        return Response.status(Response.Status.OK).build();
     }
 }

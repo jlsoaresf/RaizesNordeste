@@ -1,0 +1,601 @@
+---
+openapi: 3.1.0
+components:
+  schemas:
+    CadastrarClienteRequest:
+      description: DTO de request com informações para cadastro do cliente
+      type: object
+      required:
+      - email
+      - senha
+      - nome
+      - telefone
+      - endereco
+      properties:
+        email:
+          type: string
+          description: E-mail de login do usuário
+          examples:
+          - joao@algo.com
+          pattern: \S
+        senha:
+          type: string
+          description: Senha do usuário
+          examples:
+          - secret
+          pattern: \S
+        nome:
+          type: string
+          description: Nome do cliente
+          examples:
+          - João
+          pattern: \S
+        telefone:
+          type: string
+          description: Telefone do cliente
+          examples:
+          - 99 99999-9999
+          pattern: \S
+        endereco:
+          type: string
+          description: Endereço do cliente
+          examples:
+          - "Rua qualquer, Bairro tal, N- 3, cidade - ST"
+          pattern: \S
+    CadastroColaboradorRequest:
+      description: DTO de request com informações para cadastro do colaborador
+      type: object
+      required:
+      - email
+      - senha
+      - nome
+      - telefone
+      - endereco
+      - matricula
+      - cargo
+      - perfil
+      properties:
+        email:
+          type: string
+          description: E-mail de login do usuário
+          examples:
+          - joao@algo.com
+          pattern: \S
+        senha:
+          type: string
+          description: Senha do usuário
+          examples:
+          - secret
+          pattern: \S
+        nome:
+          type: string
+          description: Nome do colaborador
+          examples:
+          - João
+          pattern: \S
+        telefone:
+          type: string
+          description: Telefone do colaborador
+          examples:
+          - 99 99999-9999
+          pattern: \S
+        endereco:
+          type: string
+          description: Endereço do colaborador
+          examples:
+          - "Rua qualquer, Bairro tal, N- 3, cidade - ST"
+          pattern: \S
+        matricula:
+          type: string
+          description: Matricula do colaborador
+          examples:
+          - "112456"
+          pattern: \S
+        cargo:
+          type: string
+          description: Cargo do colaborador
+          examples:
+          - Cozinheiro
+          pattern: \S
+        perfil:
+          type: string
+          description: Perfil/Role do colaborador
+          examples:
+          - COZINHA
+          pattern: \S
+        unidadeId:
+          type: integer
+          format: int64
+          description: ID da unidade de lotação do colaborador
+          examples:
+          - 234
+    ErrorDetail:
+      description: Detalhe do erro em um campo específico
+      type: object
+      properties:
+        field:
+          type: string
+          description: Nome do campo inválido
+          examples:
+          - email
+        issue:
+          type: string
+          description: Detalhe do problema no campo
+          examples:
+          - Não deve estar em branco
+    ErrorResponse:
+      description: Estrutura padronizada para respostas de erro da API
+      type: object
+      properties:
+        status:
+          type: integer
+          format: int32
+          description: Código de status HTTP
+          examples:
+          - 400
+        error:
+          type: string
+          description: Nome do erro
+          examples:
+          - NOME_DO_ERRO
+        message:
+          type: string
+          description: Mensagem explicando o erro
+          examples:
+          - Dados inválidos na requisição
+        details:
+          type: array
+          items:
+            $ref: "#/components/schemas/ErrorDetail"
+          description: Lista com detalhes de erro de um campo especifico
+        timestamp:
+          $ref: "#/components/schemas/Instant"
+          description: Data e hora em que o erro ocorreu
+          type: string
+          examples:
+          - 2026-02-05T12:00:00Z
+        path:
+          type: string
+          description: Path da requisição que gerou o erro
+          examples:
+          - /pedidos
+        requestId:
+          type: string
+          description: Identificador único do request (não utilizado no momento)
+          examples:
+          - uuid-opcional
+    Instant:
+      type: string
+      format: date-time
+      examples:
+      - 2022-03-10T16:15:50Z
+    ItemPedidoRequest:
+      description: DTO de request com itens de novo pedido
+      type: object
+      required:
+      - produtoId
+      - quantidade
+      properties:
+        produtoId:
+          type: integer
+          format: int64
+          description: ID do produto do pedido
+          examples:
+          - 1
+        quantidade:
+          type: integer
+          format: int32
+          description: Quantidade do produto no pedido
+          examples:
+          - 1
+          minimum: 1
+    ItemPedidoResponse:
+      description: DTO de response com itens do pedido
+      type: object
+      properties:
+        nomeProduto:
+          type: string
+          description: Nome do produto
+          examples:
+          - Sanduiche
+        quantidade:
+          type: integer
+          format: int32
+          description: Quantidade do produto no pedido
+          examples:
+          - 1
+    LoginRequest:
+      description: DTO de request com informações para login
+      type: object
+      required:
+      - email
+      - senha
+      properties:
+        email:
+          type: string
+          description: E-mail de login do usuário
+          examples:
+          - joao@algo.com
+          pattern: \S
+        senha:
+          type: string
+          description: Senha do usuário
+          examples:
+          - secret
+          pattern: \S
+    LoginResponse:
+      description: DTO de response com o token JWT
+      type: object
+      properties:
+        token:
+          type: string
+          description: Token JWT gerado
+          examples:
+          - sdfwefrw989werw9...
+        expiresAt:
+          type: integer
+          format: int64
+          description: Tempo de expiração em segundos
+          examples:
+          - 3800
+    NovoPedidoRequest:
+      description: DTO de request com dados de novo pedido
+      type: object
+      required:
+      - unidadeId
+      - canalPedido
+      - formaPagamento
+      - itens
+      properties:
+        unidadeId:
+          type: integer
+          format: int64
+          description: ID da unidade do pedido
+          examples:
+          - 1
+        canalPedido:
+          type: string
+          description: Canal do pedido
+          examples:
+          - APP
+          pattern: \S
+        promocaoId:
+          type: integer
+          format: int64
+          description: Id da Promoção (opcional)
+          examples:
+          - 1
+        formaPagamento:
+          type: string
+          description: Forma de pagamento
+          examples:
+          - MOCK_SUCESSO
+        itens:
+          type: array
+          items:
+            $ref: "#/components/schemas/ItemPedidoRequest"
+          minItems: 1
+    NovoPedidoResponse:
+      description: DTO de response do pedido
+      type: object
+      properties:
+        idPedido:
+          type: integer
+          format: int64
+          description: Id do pedido
+          examples:
+          - 38
+        formaPagamento:
+          type: string
+          description: Forma de pagamento
+          examples:
+          - MOCK-SUCESSO
+        total:
+          type: number
+          description: Total do pedido
+          examples:
+          - 34.5
+    PedidoResponse:
+      description: DTO de response do pedido
+      type: object
+      properties:
+        idPedido:
+          type: integer
+          format: int64
+          description: Id do pedido
+          examples:
+          - 38
+        status:
+          type: string
+          description: Status do pedido
+          examples:
+          - PRONTO
+        total:
+          type: number
+          description: Total do pedido
+          examples:
+          - 34.5
+        itens:
+          type: array
+          items:
+            $ref: "#/components/schemas/ItemPedidoResponse"
+          description: Lista dos itens do pedido
+  securitySchemes:
+    SecurityScheme:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Authentication
+tags:
+- name: Auth
+  description: Endpoint para login e emissão de tokens
+- name: Clientes
+  description: Endpoint para cadastro de clientes
+- name: Colaboradores
+  description: Endpoint para cadastro de Colaboradores
+- name: Pedidos
+  description: Endpoint para fazer e visualizar pedidos
+paths:
+  /v1/auth/login:
+    post:
+      summary: Faz o login do usuário
+      description: Valida os dados fornecidos e retorna um token JWT para acesso dos
+        endpoints protegidos. (Acesso Publico)
+      tags:
+      - Auth
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+        required: true
+      responses:
+        "200":
+          description: Autenticação realizada com sucesso
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "400":
+          description: Dados inválidos ou ausentes
+          content:
+            application/json:
+              examples:
+                Bad Request:
+                  value:
+                    status: 400
+                    error: Bad Request
+                    message: Mensagem erro
+                    details: []
+                    path: /api/auth/login
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Usuário ou senha incorretos
+          content:
+            application/json:
+              examples:
+                Unauthorized:
+                  value:
+                    status: 401
+                    error: Unauthorized
+                    message: Mensagem erro
+                    details: []
+                    path: /api/auth/login
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/clientes:
+    post:
+      summary: Faz cadastro de novo cliente
+      description: Cadastra novo cliente (Acesso Publico).
+      tags:
+      - Clientes
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CadastrarClienteRequest"
+        required: true
+      responses:
+        "201":
+          description: Criado com sucesso
+        "400":
+          description: Dados inválidos ou ausentes
+          content:
+            application/json:
+              examples:
+                Bad Request:
+                  value:
+                    status: 400
+                    error: Bad Request
+                    message: Mensagem erro
+                    details: []
+                    path: /v1/clientes
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+  /v1/colaboradores:
+    post:
+      summary: Faz cadastro de novo colaborador
+      description: "Cadastra novo colaborador (Acesso Protegido JWT ROLES {ADMIN})."
+      tags:
+      - Colaboradores
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CadastroColaboradorRequest"
+        required: true
+      responses:
+        "201":
+          description: Criado com sucesso
+        "400":
+          description: Dados inválidos ou ausentes
+          content:
+            application/json:
+              examples:
+                Bad Request:
+                  value:
+                    status: 400
+                    error: Bad Request
+                    message: Mensagem erro
+                    details: []
+                    path: /v1/colaboradores
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Usuário ou senha incorretos
+          content:
+            application/json:
+              examples:
+                Unauthorized:
+                  value:
+                    status: 401
+                    error: Unauthorized
+                    message: Mensagem erro
+                    details: []
+                    path: v1/colaboradores
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      security:
+      - jwt:
+        - ADMIN
+  /v1/pedidos:
+    post:
+      summary: Realiza novo pedido
+      description: "Realiza novo pedido (Acesso Protegido JWT ROLES {CLIENTE, ATENDENTE})."
+      tags:
+      - Pedidos
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NovoPedidoRequest"
+        required: true
+      responses:
+        "201":
+          description: Pedido criado com sucesso.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NovoPedidoResponse"
+        "400":
+          description: Dados inválidos ou ausentes
+          content:
+            application/json:
+              examples:
+                Bad Request:
+                  value:
+                    status: 400
+                    error: Bad Request
+                    message: Mensagem erro
+                    details: []
+                    path: v1/pedidos
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "401":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Unauthorized:
+                  value:
+                    status: 401
+                    error: Unauthorized
+                    message: Mensagem erro
+                    details: []
+                    path: v1/pedidosn
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Produto Inexistente
+          content:
+            application/json:
+              examples:
+                Not Found:
+                  value:
+                    status: 404
+                    error: Not Found
+                    message: Mensagem erro
+                    details: []
+                    path: v1/pedidosn
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      security:
+      - jwt:
+        - CLIENTE
+        - ATENDENTE
+  /v1/pedidos/{id}:
+    get:
+      summary: Visualiza pedido
+      description: "Visualiza pedido (Acesso Protegido JWT ROLES {CLIENTE, ATENDENTE})."
+      tags:
+      - Pedidos
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+          format: int64
+      responses:
+        "200":
+          description: Pedido encontrado.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PedidoResponse"
+        "401":
+          description: Não autorizado
+          content:
+            application/json:
+              examples:
+                Unauthorized:
+                  value:
+                    status: 401
+                    error: Unauthorized
+                    message: Mensagem erro
+                    details: []
+                    path: v1/pedidosn
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+        "404":
+          description: Pedido não encontrado
+          content:
+            application/json:
+              examples:
+                Not Found:
+                  value:
+                    status: 404
+                    error: Not Found
+                    message: Mensagem erro
+                    details: []
+                    path: v1/pedidosn
+                    timestamp: 2026-11-14T00:00:00Z
+                    requestId: ""
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+      security:
+      - jwt:
+        - CLIENTE
+        - ATENDENTE
+info:
+  title: raizes-nordeste API
+  version: 1.0.0-SNAPSHOT
