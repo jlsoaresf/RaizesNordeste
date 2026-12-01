@@ -1,78 +1,43 @@
 # raizes-nordeste
 
-## Rodar a aplicação em dev mode
+## Requisitos
 
-You can run your application in dev mode that enables live coding using:
+É uma aplicação precisa, para rodar precisa ter a opennjdk25 instalada.
 
-```shell script
-./mvnw quarkus:dev
-```
+Para rodar o dev mode e compilar precisa do maven
 
-> **_NOTE:_**  Quarkus now ships with a Dev UI, which is available in dev mode only at <http://localhost:8080/q/dev/>.
-
-## Packaging and running the application
-
-The application can be packaged using:
+Para rodar a aplicação em dev mode basta usar o comando:
 
 ```shell script
-./mvnw package
+mvn quarkus:dev ou ./mvnw quarkus:dev
 ```
 
-It produces the `quarkus-run.jar` file in the `target/quarkus-app/` directory.
-Be aware that it’s not an _über-jar_ as the dependencies are copied into the `target/quarkus-app/lib/` directory.
 
-The application is now runnable using `java -jar target/quarkus-app/quarkus-run.jar`.
+## Compilar e rodar a aplicação
 
-If you want to build an _über-jar_, execute the following command:
+A aplicação pode ser compilada usando o comando:
 
 ```shell script
-./mvnw package -Dquarkus.package.jar.type=uber-jar
+mvn clean package ou ./mvnw clean package
 ```
 
-The application, packaged as an _über-jar_, is now runnable using `java -jar target/*-runner.jar`.
+Irá criar o arquivo `quarkus-run.jar` na pasta `target/quarkus-app/`.
+O jar criado tem depensencias na pasta `/quarkus-app/lib/` portanto se for mover de lugar é necessário copiar com toda a pasta `/quarkus-app`.
 
-## Creating a native executable
+Para executar o jar basta executar o comando `java -jar target/quarkus-app/quarkus-run.jar` ou simplesmente `java -jar quarkus-run.jar` se estiver dentro da pasta /quarkus-app
 
-You can create a native executable using:
+Para escolher a porta basta executar `java -Dquarkus.http.port=8080 -jar quarkus-run.jar`.
 
-```shell script
-./mvnw package -Dnative
-```
-
-Or, if you don't have GraalVM installed, you can run the native executable build in a container using:
-
-```shell script
-./mvnw package -Dnative -Dquarkus.native.container-build=true
-```
-
-You can then execute your native executable with: `./target/raizes-nordeste-1.0.0-SNAPSHOT-runner`
-
-If you want to learn more about building native executables, please consult <https://quarkus.io/guides/maven-tooling>.
-
-## Related Guides
-
-- REST ([guide](https://quarkus.io/guides/rest)): Build RESTful web services and APIs using Jakarta REST (formerly JAX-RS)
-- JDBC Driver - H2 ([guide](https://quarkus.io/guides/datasource)): Connect to the H2 database via JDBC
-- SmallRye OpenAPI ([guide](https://quarkus.io/guides/openapi-swaggerui)): Generate OpenAPI schemas and serve Swagger UI for REST API documentation
-- REST Jackson ([guide](https://quarkus.io/guides/rest#json-serialisation)): Jackson serialization support for Quarkus REST. This extension is not compatible with the quarkus-resteasy extension, or any of the extensions that depend on it
-- Hibernate ORM with Panache ([guide](https://quarkus.io/guides/hibernate-orm-panache)): Simplified JPA/Hibernate data access layer with active record and repository patterns
-- SmallRye JWT ([guide](https://quarkus.io/guides/security-jwt)): Secure your applications with JSON Web Token
-- SmallRye JWT Build ([guide](https://quarkus.io/guides/security-jwt-build)): Create JSON Web Token with SmallRye JWT Build API
-
-## Provided Code
-
-### Hibernate ORM
-
-Create your first JPA entity
-
-[Related guide section...](https://quarkus.io/guides/hibernate-orm)
+Deixando padrão a aplicação sobe na url http://localhost:8080/
 
 
-[Related Hibernate with Panache section...](https://quarkus.io/guides/hibernate-orm-panache)
+## Banco de dados
+
+O Banco de dados h2 é criado automaticamente no arquivo /data/BancoDados.mv.db
 
 
-### REST
+## Acessar Swagger
 
-Easily start your REST Web Services
+O Swagger pode ser acessado estando em dev mode no endereço http://localhost:8080/q/swagger-ui/
 
-[Related guide section...](https://quarkus.io/guides/getting-started-reactive#reactive-jax-rs-resources)
+Ou no arquivo openapi.yaml no repositório
