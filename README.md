@@ -18,15 +18,14 @@ mvn quarkus:dev ou ./mvnw quarkus:dev
 A aplicação pode ser compilada usando o comando:
 
 ```shell script
-mvn clean package ou ./mvnw clean package
+mvn clean package -Dquarkus.package.jar.type=uber-jar ou ./mvnw clean package -Dquarkus.package.jar.type=uber-jar
 ```
 
-Irá criar o arquivo `quarkus-run.jar` na pasta `target/quarkus-app/`.
-O jar criado tem depensencias na pasta `/quarkus-app/lib/` portanto se for mover de lugar é necessário copiar com toda a pasta `/quarkus-app`.
+Irá criar o arquivo `raizes-nordeste-1.0.0-SNAPSHOT-runner.jar` na pasta `/target`.
 
-Para executar o jar basta executar o comando `java -jar target/quarkus-app/quarkus-run.jar` ou simplesmente `java -jar quarkus-run.jar` se estiver dentro da pasta /quarkus-app
+Para executar o jar basta executar o comando `java -jar target/raizes-nordeste-1.0.0-SNAPSHOT-runner.jar` ou simplesmente `java -jar raizes-nordeste-1.0.0-SNAPSHOT-runner.jar` se estiver dentro da pasta /target
 
-Para escolher a porta basta executar `java -Dquarkus.http.port=8080 -jar quarkus-run.jar`.
+Para escolher a porta basta executar `java -Dquarkus.http.port=8080 -jar raizes-nordeste-1.0.0-SNAPSHOT-runner.jar`.
 
 Deixando padrão a aplicação sobe na url http://localhost:8080/
 
